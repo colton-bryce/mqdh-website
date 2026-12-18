@@ -612,6 +612,9 @@
       transition: transform 0.5s ease;
     }
     .card:hover .card-img img { transform: scale(1.05); }
+    /* Show the whole image (e.g. a property map) instead of cropping it */
+    .card-img.card-img-fit { background: #0f0e0b; }
+    .card-img.card-img-fit img { object-fit: contain; }
 
     .card-icon {
       width: 46px;
@@ -1437,8 +1440,8 @@
 
       <!-- 1. Habitat Assessment -->
       <div class="card reveal">
-        <div class="card-img">
-          <img loading="lazy" src="./images/1000003561.jpg" alt="Fall habitat overview — Michigan hunting property assessment">
+        <div class="card-img card-img-fit">
+          <img loading="lazy" src="./images/habitat-plan-map.jpg" alt="Habitat plan map for a Michigan property showing food plots, trails, bedding areas and hinge cuts">
         </div>
         <svg class="card-icon" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="5" y="5" width="36" height="36" rx="1"/>
