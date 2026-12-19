@@ -1175,7 +1175,12 @@
       width: max-content;
       animation: scroll-reviews 90s linear infinite;
     }
-    .reviews-track:hover { animation-play-state: paused; }
+    /* Pause on mouse hover (desktop), or while a finger is held down (phones).
+       A quick tap on a phone no longer leaves it stuck paused. */
+    @media (hover: hover) and (pointer: fine) {
+      .reviews-track:hover { animation-play-state: paused; }
+    }
+    .reviews-track.is-held { animation-play-state: paused; }
     @keyframes scroll-reviews {
       0%   { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -2357,6 +2362,19 @@
 <!-- =============================================
      JAVASCRIPT
 ============================================= -->
+<script>
+  // Reviews carousel: pause only while a finger is pressed on it (touch screens)
+  (function () {
+    var track = document.getElementById('reviews-track');
+    if (!track) return;
+    var hold = function (e) { if (e.pointerType !== 'mouse') track.classList.add('is-held'); };
+    var release = function () { track.classList.remove('is-held'); };
+    track.addEventListener('pointerdown', hold);
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) {
+      track.addEventListener(t, release);
+    });
+  })();
+</script>
 <script>
   /* ---- Navbar shadow ---- */
   const nav = document.getElementById('nav');
